@@ -26,6 +26,7 @@ using std::cout;
 
 void ConsoleObserver::printHUD() const {
     cout << std::fixed << std::setprecision(2);
+
     cout << "\n[HUD] Next bomb prob: " << (nextProb_ * 100.0) << "%";
 }
 
@@ -47,7 +48,7 @@ void ConsoleObserver::printBoard() const {
 
     // 棋盘
     for (int r = 0; r < board_.rows(); ++r) {
-        cout << (r<10 ? " " : "") << r << " |";
+        cout << (r < 10 ? " " : "") << r << " |";
         for (int c = 0; c < board_.cols(); ++c) {
             cout << glyph(board_.at(r,c)) << ' ';
         }
@@ -55,6 +56,7 @@ void ConsoleObserver::printBoard() const {
     }
     cout << '\n';
 }
+
 
 void ConsoleObserver::onMovePlayed(int col, int row, Color by) {
     cout << "Move: " << (by == Color::Red ? "Red" : "Yellow")
@@ -66,6 +68,7 @@ void ConsoleObserver::onConnect4Found(const std::vector<std::pair<int,int>>& cel
     cout << "Connect-4 for " << (by == Color::Red ? "Red" : "Yellow")
          << " with " << cells.size() << " cells\n";
 }
+
 
 void ConsoleObserver::onBombResolved(bool bombed, double probUsed, double nextProb) {
     // ✅ Always update cached next probability for HUD correctness
@@ -79,7 +82,10 @@ void ConsoleObserver::onBombResolved(bool bombed, double probUsed, double nextPr
 }
 
 
-
+// void ConsoleObserver::onBombResolved(bool bombed, double probUsed) {
+//     cout << "Bomb check prob=" << probUsed << " => "
+//          << (bombed ? "BOOM" : "SAFE") << "\n";
+// }
 
 
 void ConsoleObserver::onBoardChanged() {
@@ -87,10 +93,12 @@ void ConsoleObserver::onBoardChanged() {
 }
 
 void ConsoleObserver::onWin(Color winner) {
+
     gameOver_ = true;
     cout << "Winner: " << (winner == Color::Red ? "Red" : "Yellow") << "\n";
     printBoard();
 }
+
 
 
 void ConsoleObserver::onDraw() {
@@ -98,4 +106,10 @@ void ConsoleObserver::onDraw() {
     cout << "Draw\n";
     printBoard();
 }
+
+
+// void ConsoleObserver::onDraw() {
+//     cout << "Draw\n";
+//     printBoard();
+// }
 
