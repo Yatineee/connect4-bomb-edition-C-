@@ -1,0 +1,12 @@
+# ninja log v6
+134	1969	7897916201005445	CMakeFiles/connect4.dir/src/domain/Player.cpp.obj	a1218e8e048f7ab7
+5	2150	7897916199714858	CMakeFiles/connect4.dir/src/main.cpp.obj	7b0a9c0501440565
+97	2812	7897916200644855	CMakeFiles/connect4.dir/src/domain/Board.cpp.obj	a17d6be2e8679437
+163	3050	7897916201292061	CMakeFiles/connect4.dir/src/domain/RandomBombPolicy.cpp.obj	a62febf3997b96db
+65	3684	7897916200311051	CMakeFiles/connect4.dir/src/app/ConsoleObserver.cpp.obj	dd0de29f7a06f676
+42	3850	7897916200078457	CMakeFiles/connect4.dir/src/app/Game.cpp.obj	bd060f4aa30e39cf
+24	4369	7897916199900433	CMakeFiles/connect4.dir/src/app/GameApp.cpp.obj	3d9009c2fab2859b
+4372	4863	7897916243398903	connect4.exe	2ae09f270ab1f714
+27	2244	7897918352718013	CMakeFiles/connect4.dir/src/app/ConsoleObserver.cpp.obj	dd0de29f7a06f676
+9	2946	7897918352548020	CMakeFiles/connect4.dir/src/app/GameApp.cpp.obj	3d9009c2fab2859b
+2947	3277	7897918381921400	connect4.exe	2ae09f270ab1f714
