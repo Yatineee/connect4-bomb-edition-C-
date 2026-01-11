@@ -133,18 +133,89 @@ Optional board size:
 - Standard library `<random>`
 - MinGW / Ninja on Windows
 
+
+---
+
+## 6) Testing Scenarios (Deterministic Demo Runner)
+
+This project uses a **deterministic demo runner** (`DemoRunner`) instead of a full automated test framework.
+Each scenario is **fully reproducible** and designed to visually demonstrate core rule behaviour.
+
+All demos are executed via predefined move sequences and a
+`SequenceBombPolicy`, ensuring **no randomness during testing**.
+
+### How to Run the Demo Scenarios
+
+After building the project, a specific demo scenario can be executed by
+passing its name as a command-line argument:
+
+```bash
+./build/connect4.exe <scenario_name>
 ```
+
+Available scenarios:
+
+```bash
+
+./build/connect4.exe s1_safe_win_4x4
+./build/connect4.exe s2_bomb_then_continue_6x7
+```
+Each command runs a single, deterministic test scenario and prints
+the full board evolution, bomb events, and terminal conditions
+directly to the console.
+
+### Scenario A — Safe Win on Custom Board (`s1_safe_win_4x4`)
+
+**Purpose**
+- Verify **non-standard board size** support (4×4).
+- Verify **standard Connect-4 win path** when no bomb occurs.
+
+**Configuration**
+- Board size: **4 × 4**
+- Bomb sequence: `{ false }` (first connect-4 is safe)
+- Probability sequence: `{ 0.50 }` (display only)
+
+**Expected Behaviour**
+- Red forms a vertical connect-4.
+- Bomb check resolves as **SAFE**.
+- Game terminates immediately with a win.
+- No explosion or gravity logic is triggered.
+
 ---
 
-## 6) Testing Scenarios
+### Scenario B — Bomb Explosion with Game Continuation (`s2_bomb_then_continue_6x7`)
 
-- Standard win without bomb.
-- Bombed connect-4 with gravity continuation.
-- Full-board draw.
-- Non-standard board sizes (e.g. 4×4, 8×10).
-- Probability refresh validation.
+**Purpose**
+- Verify **bomb-triggered explosion logic**.
+- Verify **gravity resolution** after cell removal.
+- Verify that the game **continues after a bombed connect-4**.
+
+**Configuration**
+- Board size: **6 × 7**
+- Bomb sequence: `{ true }` (first connect-4 explodes)
+- Probability sequence: `{ 1.00, 1.00 }` (display only)
+
+**Expected Behaviour**
+- A connect-4 is formed during play.
+- Bomb check resolves as **BOOM**.
+- All connect-4 cells are removed.
+- Gravity is applied to remaining tokens.
+- The game continues with subsequent moves.
+- No immediate win is declared after the explosion.
 
 ---
+
+### Testing Philosophy
+
+- Tests are **scenario-driven**, not assertion-heavy.
+- Focus is on **rule correctness and state transitions**, not unit isolation.
+- Deterministic policies eliminate flakiness and make behaviour inspectable.
+- Console output acts as a **traceable execution log** for assessment review.
+
+This approach prioritises **clarity, reproducibility, and architectural alignment**
+over exhaustive automated testing, which is appropriate for the scope and
+paradigm focus of this assessment.
+
 
 ## 7) Assessment Mapping
 

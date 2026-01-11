@@ -8,11 +8,13 @@ set(CMAKE_CXX_STANDARD_REQUIRED ON)
 add_executable(connect4
   src/main.cpp
   src/app/GameApp.cpp
+  src/app/DemoRunner.cpp
   src/app/Game.cpp
   src/app/ConsoleObserver.cpp
   src/domain/Board.cpp
   src/domain/Player.cpp
   src/domain/RandomBombPolicy.cpp
+  src/domain/SequenceBombPolicy.cpp
 )
 
 target_include_directories(connect4 PRIVATE
