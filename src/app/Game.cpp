@@ -69,7 +69,7 @@ std::optional<Color> Game::playMove(int col) {
             board_.applyGravity();
             notifyBoardChanged();
 
-            // ✅ 按你们规则：爆炸+塌落后不做链式结算，本回合结束继续走后续流程
+            //  按你们规则：爆炸+塌落后不做链式结算，本回合结束继续走后续流程
         } else {
             notifyWin(current);
             return current;

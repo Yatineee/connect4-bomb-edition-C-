@@ -27,9 +27,9 @@ int DemoRunner::run(const std::string& scenarioName) {
         return runScenario(
             scenarioName,
             6, 7,
-            /*moves*/ {6,1, 6,1, 6,1, 6, 3,3, 6,6},  // 前 7 步形成 connect4 -> BOOM；后面继续下
-            /*bombSeq*/ {true},                         // 第一次 connect4 = BOOM
-            /*probSeq*/ {1.00, 1.00}                  // display onl
+            /*moves*/ {2,2, 3,3 ,4, 5,5, 4,4, 3,2,2,1},  // 前 7 步形成 connect4 -> BOOM；后面继续下
+            /*bombSeq*/ {true,false},                         // 第一次 connect4 = BOOM
+            /*probSeq*/ {1.00, 0.00}                  // display onl
         );
     }
 
