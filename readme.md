@@ -193,7 +193,7 @@ directly to the console.
 **Configuration**
 - Board size: **6 × 7**
 - Bomb sequence: `{ true }` (first connect-4 explodes)
-- Probability sequence: `{ 1.00, 1.00 }` (display only)
+- Probability sequence: `{ 1.00, 0.00 }` (display only)
 
 **Expected Behaviour**
 - A connect-4 is formed during play.
@@ -215,21 +215,4 @@ directly to the console.
 This approach prioritises **clarity, reproducibility, and architectural alignment**
 over exhaustive automated testing, which is appropriate for the scope and
 paradigm focus of this assessment.
-
-
-## 7) Assessment Mapping
-
-- **Code Design (15%)**  
-  Clean Architecture, design patterns, clear separation of concerns.
-
-- **Implementation (60%)**  
-  Correct imperative logic, safe memory management, robust OO structure.
-
-- **Analysis (25%)**  
-  Paradigm justification grounded in concrete implementation decisions.
-
----
-
-© 2026 Qian Huang — Manchester Metropolitan University  
-Educational Use Only
 
